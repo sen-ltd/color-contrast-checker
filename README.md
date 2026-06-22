@@ -81,3 +81,11 @@ Accepts `#rgb`, `#rrggbb`, and `rgb(r,g,b)`.
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/color-contrast-checker/
+- 📝 記事: https://qiita.com/sen-ltd/items/711c3c9624aa541fc777
+- 📝 dev.to: https://dev.to/sendotltd/building-a-wcag-contrast-checker-relative-luminance-srgb-gamma-and-the-step-most-4lha
+<!-- /sen-publish:links -->
