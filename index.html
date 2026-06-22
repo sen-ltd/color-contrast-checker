@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Contrast Checker — WCAG コントラスト比チェッカー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Color Contrast Checker</h1>
+    <p class="sub">文字色と背景色の WCAG コントラスト比を計算。AA / AAA の合否を即判定。完全ブラウザ完結。</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="pickers">
+        <div class="picker">
+          <label for="fg">文字色 (foreground)</label>
+          <div class="row">
+            <input type="color" id="fg-color" value="#777777">
+            <input type="text" id="fg" value="#777777" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+        <div class="picker">
+          <label for="bg">背景色 (background)</label>
+          <div class="row">
+            <input type="color" id="bg-color" value="#ffffff">
+            <input type="text" id="bg" value="#ffffff" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      <div class="error" id="error" hidden></div>
+    </section>
+
+    <section class="result" id="result">
+      <div class="preview" id="preview">
+        <span class="big">あア Aa 12</span>
+        <span class="small">通常サイズのサンプルテキスト — sample text</span>
+      </div>
+      <div class="ratio-box">
+        <div class="ratio" id="ratio">21.00</div>
+        <div class="ratio-label">コントラスト比 : 1</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>WCAG 判定</h2>
+      <table class="levels">
+        <thead><tr><th>基準</th><th>必要比</th><th>判定</th></tr></thead>
+        <tbody id="levels-rows"></tbody>
+      </table>
+    </section>
+
+    <section class="about">
+      <h2>コントラスト比の計算</h2>
+      <p>
+        コントラスト比は <strong>生の RGB やチャンネル平均ではなく「相対輝度」</strong>から計算します。
+        多くの自作チェッカーがここを間違えます。手順:
+      </p>
+      <ol>
+        <li>各チャンネルを 0〜1 に正規化</li>
+        <li><strong>sRGB ガンマを戻す (線形化)</strong>: <code>c≤0.03928 ? c/12.92 : ((c+0.055)/1.055)^2.4</code></li>
+        <li>相対輝度: <code>L = 0.2126R + 0.7152G + 0.0722B</code> (人間の目は緑に最も敏感)</li>
+        <li>比: <code>(L明 + 0.05) / (L暗 + 0.05)</code></li>
+      </ol>
+      <p>
+        末尾の <code>+0.05</code> は画面の環境光の反射をモデル化したもので、これにより
+        純黒/純白でも上限が 21:1 になります。閾値は<strong>通常テキスト AA 4.5 / AAA 7</strong>、
+        <strong>大きいテキスト (18pt 以上 or 14pt 太字) は AA 3 / AAA 4.5</strong> と異なります。
+      </p>
+      <p class="dim">計算ロジックは Node テスト 32 個でカバー。</p>
+    </section>
+  </main>
+
+  <footer>
+    <div><a href="https://github.com/sen-ltd/color-contrast-checker" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="brand">made by <a href="https://sen.ltd/" target="_blank" rel="noopener">SEN 合同会社</a></div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
